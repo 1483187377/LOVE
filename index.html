@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbf8f3">
+  <meta name="description" content="有一些心意，想认真地告诉你。">
+  <title>给你的一封信 · A little note for you</title>
+  <style>
+    :root{
+      --paper:#fbf8f3; --ink:#45413e; --muted:#918982; --rose:#d98e91;
+      --rose-dark:#bd7379; --rose-pale:#f4e4e1; --sage:#a8b5a1; --line:#e9e2d9;
+      --white:rgba(255,255,255,.72); --shadow:0 24px 70px rgba(104,82,69,.09);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.8;overflow-x:hidden}
+    button{font:inherit}
+    .grain{position:fixed;inset:0;pointer-events:none;opacity:.13;z-index:5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+    .nav{height:76px;max-width:1120px;margin:auto;padding:0 30px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-family:Georgia,serif;font-size:19px;letter-spacing:.08em;color:#82766e}
+    .nav-note{font-size:12px;letter-spacing:.18em;color:#a69b91}
+    .hero{min-height:calc(100vh - 76px);max-width:1120px;margin:auto;padding:52px 30px 90px;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:50px}
+    .eyebrow{display:flex;align-items:center;gap:12px;color:var(--rose-dark);font-size:12px;letter-spacing:.24em;margin-bottom:26px}
+    .eyebrow:before{content:"";width:34px;height:1px;background:var(--rose)}
+    h1{font-size:clamp(42px,6vw,72px);font-weight:400;line-height:1.28;letter-spacing:.04em;margin:0 0 22px}
+    h1 em{font-style:normal;color:var(--rose-dark);font-family:"STKaiti","KaiTi",serif}
+    .intro{max-width:440px;color:#8d837b;font-size:15px;line-height:2.15;margin:0 0 34px}
+    .actions{display:flex;gap:13px;align-items:center;flex-wrap:wrap}
+    .btn{border:1px solid transparent;border-radius:999px;padding:12px 25px;cursor:pointer;transition:.25s ease;font-size:13px;letter-spacing:.08em}
+    .btn-primary{background:var(--rose);color:white;box-shadow:0 8px 22px rgba(217,142,145,.22)}
+    .btn-primary:hover{background:var(--rose-dark);transform:translateY(-2px);box-shadow:0 12px 26px rgba(217,142,145,.28)}
+    .btn-quiet{background:transparent;border-color:#e5dcd3;color:#8f857d}
+    .btn-quiet:hover{background:white;border-color:#d8c9bf}
+    .tiny-hint{font-size:11px;color:#b0a69d;margin-top:20px;letter-spacing:.08em}
+    .art-wrap{position:relative;min-height:470px;display:grid;place-items:center}
+    .art-card{width:min(100%,430px);aspect-ratio: .91;background:linear-gradient(145deg,#f4e9e3,#f7eee8 55%,#e9eee6);border-radius:48% 48% 44% 44% / 43% 43% 57% 57%;position:relative;display:grid;place-items:center;overflow:hidden;box-shadow:var(--shadow)}
+    .sun{position:absolute;width:210px;height:210px;border-radius:50%;background:#f7e7c9;top:65px;right:56px;opacity:.78}
+    .stem{position:absolute;width:2px;height:240px;background:#9eae98;bottom:35px;left:50%;transform:rotate(8deg);transform-origin:bottom}
+    .leaf{position:absolute;width:78px;height:36px;background:#aab9a1;border-radius:100% 0 100% 0;opacity:.82}
+    .leaf.l1{bottom:135px;left:calc(50% - 75px);transform:rotate(16deg)}
+    .leaf.l2{bottom:195px;left:calc(50% + 4px);transform:rotate(194deg) scale(.8)}
+    .flower{position:absolute;top:116px;left:50%;transform:translateX(-50%);width:150px;height:150px;animation:sway 5s ease-in-out infinite}
+    .petal{position:absolute;width:52px;height:76px;background:#e6a8a5;border-radius:55% 55% 45% 45%;left:49px;top:0;transform-origin:50% 75%;opacity:.9}
+    .petal:nth-child(2){transform:rotate(60deg)}.petal:nth-child(3){transform:rotate(120deg)}.petal:nth-child(4){transform:rotate(180deg)}.petal:nth-child(5){transform:rotate(240deg)}.petal:nth-child(6){transform:rotate(300deg)}
+    .flower-center{position:absolute;width:28px;height:28px;border-radius:50%;background:#e8c77f;left:61px;top:60px;box-shadow:inset 0 0 0 5px rgba(255,255,255,.18)}
+    .spark{position:absolute;color:#fff;font-family:Georgia,serif;font-size:25px;opacity:.8}
+    .s1{top:90px;left:60px}.s2{right:58px;bottom:120px;font-size:18px}.s3{left:90px;bottom:100px;font-size:14px}
+    .art-caption{position:absolute;bottom:35px;right:16px;color:#8f9c89;font-family:Georgia,serif;font-style:italic;font-size:14px;letter-spacing:.12em}
+    @keyframes sway{0%,100%{transform:translateX(-50%) rotate(-3deg)}50%{transform:translateX(-50%) rotate(4deg)}}
+    .section{padding:100px 24px;text-align:center}
+    .section-inner{max-width:760px;margin:auto}
+    .section-label{font-size:11px;letter-spacing:.25em;color:var(--rose-dark);margin-bottom:18px}
+    h2{font-size:clamp(27px,4vw,38px);font-weight:400;letter-spacing:.06em;margin:0 0 20px}
+    .section p{color:#8d837b;font-size:14px;line-height:2.2;margin:0 auto;max-width:590px}
+    .quote{margin:34px auto 0;padding:27px 32px;max-width:560px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:"STKaiti","KaiTi",serif;color:#a46f70;font-size:22px;letter-spacing:.08em}
+    .letter-section{padding:30px 24px 110px}
+    .letter-card{max-width:720px;margin:auto;background:rgba(255,255,255,.66);border:1px solid #eee6dd;border-radius:20px;padding:48px 54px;box-shadow:var(--shadow);position:relative}
+    .letter-card:before{content:"";position:absolute;inset:9px;border:1px solid rgba(217,142,145,.16);border-radius:14px;pointer-events:none}
+    .letter-top{font-family:Georgia,serif;color:#b58c83;letter-spacing:.18em;font-size:12px;margin-bottom:28px}
+    .letter-card h3{font-weight:400;font-size:24px;margin:0 0 22px}
+    .letter-card p{font-size:14px;color:#81776f;line-height:2.25;margin:0 0 16px}
+    .signature{text-align:right;margin-top:32px!important;color:#b47779!important;font-family:"STKaiti","KaiTi",serif;font-size:20px!important}
+    .answer{text-align:center;margin-top:40px}
+    .answer .btn{margin:5px}
+    .footer{text-align:center;padding:28px 20px 42px;color:#b0a69d;font-size:11px;letter-spacing:.12em}
+    .footer .heart{color:#d98e91}
+    .modal{position:fixed;inset:0;background:rgba(68,57,52,.26);backdrop-filter:blur(7px);display:none;place-items:center;padding:20px;z-index:10}
+    .modal.show{display:grid;animation:fade .3s ease}
+    .modal-box{max-width:430px;width:100%;background:#fffaf6;border-radius:22px;padding:42px 30px;text-align:center;box-shadow:0 25px 80px rgba(70,50,45,.2);animation:rise .35s ease}
+    .modal-box .big-heart{font-size:34px;color:var(--rose);margin-bottom:12px}
+    .modal-box h3{font-weight:400;font-size:25px;margin:0 0 10px}
+    .modal-box p{color:#8d837b;font-size:14px;line-height:2;margin:0}
+    .modal-close{margin-top:25px}
+    @keyframes fade{from{opacity:0}to{opacity:1}}@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+    .float-heart{position:fixed;bottom:-30px;color:#d98e91;pointer-events:none;z-index:6;animation:floatUp 5s linear forwards;opacity:.65}
+    @keyframes floatUp{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+    @media(max-width:760px){.nav{height:64px;padding:0 22px}.hero{min-height:auto;padding:48px 24px 65px;grid-template-columns:1fr;gap:20px;text-align:center}.eyebrow{justify-content:center}.intro{margin-left:auto;margin-right:auto}.actions{justify-content:center}.art-wrap{min-height:360px;order:-1}.art-card{width:min(78vw,330px)}.sun{width:160px;height:160px;top:48px;right:35px}.flower{top:85px;transform:translateX(-50%) scale(.82)}.stem{height:190px}.leaf.l1{bottom:110px}.leaf.l2{bottom:155px}.art-caption{bottom:22px}.section{padding:72px 24px}.letter-card{padding:38px 27px}.nav-note{font-size:10px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <nav class="nav">
+    <div class="brand">dear you.</div>
+    <div class="nav-note">A LITTLE NOTE, JUST FOR YOU</div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">SOME WORDS FROM MY HEART</div>
+        <h1>有些心意，<br>想要 <em>慢慢</em> 告诉你。</h1>
+        <p class="intro">遇见你之后，平凡的日子好像也多了一点期待。<br>所以，我想认真地把这份小小的喜欢，交到你手里。</p>
+        <div class="actions">
+          <button class="btn btn-primary" id="openLetter">读一读这封信　↗</button>
+          <a class="btn btn-quiet" href="#about" style="text-decoration:none">再了解一点</a>
+        </div>
+        <div class="tiny-hint">不着急回答，只希望你能感受到我的真诚。</div>
+      </div>
+      <div class="art-wrap" aria-label="一朵温柔的粉色花朵插画">
+        <div class="art-card">
+          <div class="sun"></div><div class="stem"></div>
+          <div class="leaf l1"></div><div class="leaf l2"></div>
+          <div class="flower"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="flower-center"></i></div>
+          <span class="spark s1">✧</span><span class="spark s2">✳</span><span class="spark s3">✦</span>
+          <div class="art-caption">for someone special</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-inner">
+        <div class="section-label">A SMALL THOUGHT</div>
+        <h2>喜欢，是很具体的一件事。</h2>
+        <p>是看到有趣的事情时，第一个想分享给你；<br>是路过熟悉的风景时，会想起你；<br>也是在人来人往的日子里，仍然觉得遇见你是一件很幸运的事。</p>
+        <div class="quote">“想把普通的日子，也过成值得纪念的日子。”</div>
+      </div>
+    </section>
+
+    <section class="letter-section" id="letter">
+      <article class="letter-card">
+        <div class="letter-top">A LETTER FOR YOU · 01</div>
+        <h3>致我喜欢的你：</h3>
+        <p>其实想说这些话已经有一段时间了。每次和你聊天、分享生活里的小事，我都会觉得很开心。</p>
+        <p>我喜欢你的真诚，喜欢和你相处时自然又舒服的感觉。也许喜欢一个人没有那么多复杂的理由，只是刚好是你，就已经很好。</p>
+        <p>我想更认真地了解你，也希望以后能有更多机会陪伴你。无论你的答案是什么，我都尊重，也谢谢你愿意读到这里。</p>
+        <p>如果你也愿意，不如让我们从一次约会、一次散步，或者一杯喜欢的饮料开始吧。</p>
+        <p class="signature">—— 一个认真喜欢你的人</p>
+        <div class="answer">
+          <button class="btn btn-primary" id="yesBtn">我愿意呀 ♡</button>
+          <button class="btn btn-quiet" id="thinkBtn">我想再想想</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">MADE WITH <span class="heart">♥</span> AND A LITTLE COURAGE</footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="big-heart">♡</div>
+      <h3 id="modalTitle">谢谢你，愿意听我说。</h3>
+      <p id="modalText">不管答案是什么，都希望你每天开心。<br>如果可以，我想把更多温柔的日常分享给你。</p>
+      <button class="btn btn-primary modal-close" id="closeModal">收下这份心意</button>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const title = document.getElementById('modalTitle');
+    const message = document.getElementById('modalText');
+    function showModal(t, m) {
+      title.textContent = t;
+      message.innerHTML = m;
+      modal.classList.add('show');
+    }
+    function closeModal(){ modal.classList.remove('show'); }
+    document.getElementById('openLetter').addEventListener('click', () => {
+      document.getElementById('letter').scrollIntoView({behavior:'smooth'});
+    });
+    document.getElementById('yesBtn').addEventListener('click', () => {
+      showModal('那我们，慢慢开始吧 ♡', '谢谢你给我这个机会。<br>希望接下来的每一天，都有值得期待的小事。');
+      hearts();
+    });
+    document.getElementById('thinkBtn').addEventListener('click', () => {
+      showModal('当然可以，不着急。', '你的感受最重要。<br>谢谢你认真对待这份心意，我愿意给你时间。');
+    });
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+    function hearts(){
+      for(let i=0;i<14;i++){
+        setTimeout(()=>{
+          const el=document.createElement('span');
+          el.className='float-heart'; el.textContent=Math.random()>.5?'♡':'♥';
+          el.style.left=(Math.random()*100)+'vw';
+          el.style.fontSize=(14+Math.random()*17)+'px';
+          el.style.animationDuration=(4+Math.random()*2)+'s';
+          document.body.appendChild(el);
+          setTimeout(()=>el.remove(),6500);
+        },i*110);
+      }
+    }
+  </script>
+</body>
+</html>
